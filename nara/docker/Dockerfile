@@ -11,7 +11,7 @@ RUN apt-get update -qq && \
         tigervnc-standalone-server tigervnc-common \
         python3 python3-pip git curl wget netcat-openbsd \
         feh xdg-utils sudo zenity xdotool psmisc libglib2.0-bin \
-        xz-utils ca-certificates \
+        xz-utils ca-certificates openssl \
         humanity-icon-theme \
         libgtk-3-0 libdbus-glib-1-2 libxt6 libasound2 libnss3 libatk-bridge2.0-0 \
         libdrm2 libgbm1 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 \

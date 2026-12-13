@@ -16,6 +16,7 @@ from pathlib import Path
 
 IMAGE_NAME = "nara-target"
 CONTAINER_NAME = "nara-container"
+NETWORK_NAME = "nara-isolated"
 
 # Resolve to the source tree, not the site-packages copy.
 # docker_manager.py lives at nara/docker/docker_manager.py,
@@ -45,13 +46,25 @@ class DockerManager:
             ["docker", "rm", "-f", CONTAINER_NAME],
             capture_output=True,
         )
+        # Isolated, egress-free network — the container can still be reached
+        # through its published ports, but can't reach the internet.
+        subprocess.run(
+            ["docker", "network", "create", "--internal", NETWORK_NAME],
+            capture_output=True,
+        )
         subprocess.run(
             [
                 "docker", "run", "-d",
                 "--name", CONTAINER_NAME,
-                "-p", "5901:5901",
-                "-p", "6080:6080",
-                "-p", "8080:8080",
+                "--network", NETWORK_NAME,
+                "-p", "127.0.0.1:5901:5901",
+                "-p", "127.0.0.1:6080:6080",
+                "-p", "127.0.0.1:8080:8080",
+                "--memory", "2g",
+                "--cpus", "2",
+                "--pids-limit", "512",
+                "--cap-drop", "ALL",
+                "--security-opt", "no-new-privileges",
                 IMAGE_NAME,
             ],
             check=True,
