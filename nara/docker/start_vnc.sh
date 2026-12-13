@@ -9,12 +9,23 @@ mkdir -p /run/dbus
 dbus-daemon --system --fork 2>/dev/null || true
 export $(dbus-launch)
 
-# Start VNC server on display :1 (port 5901), no password
+# Generate a VNC password — reuse NARA_VNC_PASSWORD if set, otherwise
+# a fresh random one printed to the log (only this run can see it).
+VNC_PASSWORD="${NARA_VNC_PASSWORD:-$(openssl rand -base64 12)}"
+echo "$VNC_PASSWORD" | tigervncpasswd -f > /root/.vnc/passwd
+chmod 600 /root/.vnc/passwd
+echo "[NARA] VNC password: $VNC_PASSWORD"
+
+# Start VNC server on display :1 (port 5901), password required,
+# bound to loopback only — reachable via the container's own network,
+# not directly from other hosts.
 Xvnc :1 \
     -geometry 1920x1080 \
     -depth 24 \
-    -SecurityTypes None \
+    -SecurityTypes VncAuth \
+    -PasswordFile /root/.vnc/passwd \
     -rfbport 5901 \
+    -interface 127.0.0.1 \
     -AlwaysShared \
     &
 
