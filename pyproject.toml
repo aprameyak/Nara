@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nara"
+version = "0.1.0"
+description = "Autonomous AI-powered penetration testing CLI"
+requires-python = ">=3.10"
+dependencies = [
+    "python-dotenv>=1.0.1,<2",
+    "rich>=13.8.0,<15",
+    "prompt_toolkit>=3.0.47,<4",
+    "requests>=2.32.0,<3",
+    "semgrep>=1.90.0,<2",
+    "bandit>=1.8.0,<2",
+]
+
+[project.optional-dependencies]
+claude = ["anthropic>=0.47.0,<1"]
+ollama = ["ollama>=0.4.1,<1"]
+featherless = ["openai>=1.59.0,<3"]
+
+[project.scripts]
+nara = "nara.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["nara*"]
+
+[tool.setuptools.package-data]
+nara = [
+    "docker/Dockerfile",
+    "docker/start_vnc.sh",
+    "payloads/assets/*",
+]
