@@ -1,0 +1,22 @@
+{
+  "results": [
+    {
+      "test_id": "B602",
+      "test_name": "subprocess_popen_with_shell_equals_true",
+      "filename": "/home/user/app/server.py",
+      "line_number": 42,
+      "issue_severity": "HIGH",
+      "issue_confidence": "HIGH",
+      "issue_text": "subprocess call with shell=True identified, security issue."
+    },
+    {
+      "test_id": "B608",
+      "test_name": "hardcoded_sql_expressions",
+      "filename": "/home/user/app/db.py",
+      "line_number": 17,
+      "issue_severity": "MEDIUM",
+      "issue_confidence": "MEDIUM",
+      "issue_text": "Possible SQL injection vector through string-based query construction."
+    }
+  ]
+}

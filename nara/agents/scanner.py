@@ -287,7 +287,7 @@ def _merge_two_findings(a: dict, b: dict) -> dict:
     else:
         exploitability = ea or eb
 
-    sev = primary.get("severity") if ra >= rb else secondary.get("severity")
+    sev = primary.get("severity")
 
     return {
         "type": typ,
