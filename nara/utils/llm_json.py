@@ -4,17 +4,15 @@ import json
 import re
 
 
+REASONING_TAG_PAIRS = (
+    ("<think>", "</think>"),
+    ("<redacted_thinking>", "</redacted_thinking>"),
+)
+
+
 def _strip_think_blocks(s: str) -> str:
     """Strip reasoning blocks that precede JSON (Qwen / DeepSeek, etc.)."""
-    # Escaped XML names — avoids editors rewriting angle-bracket tokens.
-    pairs = (
-        ("\u003cthink\u003e", "\u003c/redacted_thinking\u003e"),
-        (
-            "\u003c" + "redacted" + "_" + "thinking" + "\u003e",
-            "\u003c/" + "redacted" + "_" + "thinking" + "\u003e",
-        ),
-    )
-    for open_t, close_t in pairs:
+    for open_t, close_t in REASONING_TAG_PAIRS:
         pat = re.escape(open_t) + r"[\s\S]*?" + re.escape(close_t)
         s = re.sub(pat, "", s, flags=re.DOTALL | re.IGNORECASE)
     return s.strip()
